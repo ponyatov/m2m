@@ -44,7 +44,32 @@
                 "scopeName": "source.m2m",
                 "path": "./syntax/m2m.tmLanguage.json"
             }
-        ]
+        ],
+        "configuration": {
+            "title": "m2m",
+            "properties": {
+                "m2m.diagnostics.enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Включить диагностику моделей m2m."
+                },
+                "m2m.diagnostics.strict": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Дополнительно помечать нераспознанные строки (Information)."
+                },
+                "m2m.diagnostics.unresolvedModels": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Предупреждать о ссылках на модели, не найденные в рабочей области (use/import/extends)."
+                },
+                "m2m.diagnostics.modelNameMatchesFile": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Проверять совпадение имени модели (model:) и имени файла."
+                }
+            }
+        }
     },
     "scripts": {
         "package": "vsce package",

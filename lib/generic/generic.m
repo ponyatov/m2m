@@ -12,7 +12,9 @@ digit: [0-9]
 sign: [+\-]
 int: sign digit+
 
-string: \".*\" | \'.*\'
 
 var: id
 global: var
+
+type:
+any:type
