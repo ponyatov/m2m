@@ -1,5 +1,5 @@
 model: filesystem
-description: generic filesystem
+description: 'generic filesystem'
 
 path: id ('/' id)*
 extension: id

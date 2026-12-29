@@ -1,5 +1,5 @@
 model: debian
-description: Debian GNU/Linux specifiction
+description: 'Debian GNU/Linux specifiction'
 
 debian: linux
 

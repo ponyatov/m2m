@@ -1,5 +1,5 @@
 model: vscode
-description: VSCode support
+description: 'VSCode support'
 
 // VSCode support & intergation
 vscode = {

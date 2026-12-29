@@ -1,5 +1,5 @@
 model: os
-description: host operating system interface
+description: 'host operating system interface'
 
 def: 'fn' id args:tuple '=>' type
 

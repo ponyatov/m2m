@@ -1,5 +1,5 @@
 model: files
-description: m2m project file structure
+description: 'm2m project file structure'
 
 // model library
 lib = dir 'lib/*.m'

@@ -30,12 +30,23 @@ static int m2m_col = 1;
 static int m2m_tokline = 1;
 static int m2m_tokcol = 1;
 
+/* Длина строки в UTF-8 символах (колонки должны считаться в символах,
+   а не в байтах, иначе не-ASCII текст вроде кириллицы сдвигает позиции). */
+static int m2m_utf8len(const char *s, int n)
+{
+    int i, len = 0;
+    for (i = 0; i < n; ++i)
+        if (((unsigned char)s[i] & 0xC0) != 0x80) /* не continuation-байт */
+            ++len;
+    return len;
+}
+
 /* Обновляем позицию до выполнения действия правила. */
-#define YY_USER_ACTION            \
-    do {                          \
-        m2m_tokline = m2m_line;   \
-        m2m_tokcol = m2m_col;     \
-        m2m_col += (int)yyleng;   \
+#define YY_USER_ACTION                                   \
+    do {                                                 \
+        m2m_tokline = m2m_line;                          \
+        m2m_tokcol = m2m_col;                            \
+        m2m_col += m2m_utf8len(yytext, (int)yyleng);     \
     } while (0);
 %}
 
@@ -197,12 +208,11 @@ int main(int argc, char **argv)
         m2m_tokcol = 1;
 
         m2mrestart(f);
-        printf("=== %s ===\n", argv[i]);
         while ((t = yylex()) != M2MEOF) {
             if (t == M2M_NEWLINE) {
-                printf("%4d:%-3d NEWLINE\n", m2m_tokline, m2m_tokcol);
+                printf("%s:%d:%d NEWLINE\n", argv[i], m2m_tokline, m2m_tokcol);
             } else {
-                printf("%4d:%-3d %-11s %s\n", m2m_tokline, m2m_tokcol,
+                printf("%s:%d:%d %s %s\n", argv[i], m2m_tokline, m2m_tokcol,
                        m2m_token_name(t), yytext ? yytext : "");
             }
             if (t == M2M_ERROR) {

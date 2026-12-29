@@ -1,5 +1,5 @@
 model: cpp
-description: C/C++ language support
+description: 'C/C++ language support'
 
 // C++ implementation
 cpp = {

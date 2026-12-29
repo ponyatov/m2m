@@ -1,5 +1,5 @@
 model: string
-description: generic string type
+description: 'generic string type'
 
 string: \".*\" | \'.*\' { interpolate $1 }
 regexp: 'r' string

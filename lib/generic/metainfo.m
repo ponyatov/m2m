@@ -1,5 +1,5 @@
 model: metainfo
-description: comment project metainfo
+description: 'comment project metainfo'
 
 APP:global = os.cwd.basename.lower
 TITLE:global = ''
