@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "m2m",
+  "scopeName": "source.m2m",
+  "fileTypes": ["m"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#key-value" },
+    { "include": "#block" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.m2m",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "key-value": {
+      "patterns": [
+        {
+          "comment": "key: value — ключ модели/метамодели и его значение",
+          "match": "^(\\s*)([A-Za-z_][\\w.\\-]*)(\\s*)(:)(\\s*)(.*)$",
+          "captures": {
+            "2": { "name": "entity.name.tag.m2m" },
+            "4": { "name": "punctuation.separator.key-value.m2m" },
+            "6": { "patterns": [{ "include": "#value" }] }
+          }
+        }
+      ]
+    },
+    "block": {
+      "patterns": [
+        {
+          "comment": "открывающий заголовок блока (заканчивается двоеточием)",
+          "match": "^(\\s*)([A-Za-z_][\\w.\\-]*)(\\s*)(:)\\s*$",
+          "captures": {
+            "2": { "name": "entity.name.tag.block.m2m" },
+            "4": { "name": "punctuation.separator.key-value.m2m" }
+          }
+        }
+      ]
+    },
+    "value": {
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#constants" },
+        { "include": "#references" },
+        { "include": "#operators" },
+        { "include": "#list" },
+        { "include": "#bare-word" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.m2m",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.m2m",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.m2m",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.m2m",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.m2m",
+          "match": "(?<![\\w.\\-])[-+]?(?:0[xX][0-9a-fA-F]+|\\d+(?:\\.\\d+)?(?:[eE][-+]?\\d+)?)(?![\\w.])"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.m2m",
+          "match": "(?<![\\w.\\-])(?:true|false|null|none|nil|undefined)(?![\\w.])"
+        }
+      ]
+    },
+    "references": {
+      "patterns": [
+        {
+          "name": "variable.other.reference.m2m",
+          "match": "(?<![\\w])(?:[$@%][A-Za-z_][\\w.\\-]*|\\*[A-Za-z_][\\w.\\-]*)"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.m2m",
+          "match": "(?:->|=>|:=|::|\\|>|<\\||[=<>+\\-*/|&!])"
+        }
+      ]
+    },
+    "list": {
+      "patterns": [
+        {
+          "name": "meta.sequence.m2m",
+          "begin": "\\[",
+          "end": "\\]",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#value" }
+          ]
+        },
+        {
+          "name": "meta.sequence.flow.m2m",
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#value" }
+          ]
+        }
+      ]
+    },
+    "bare-word": {
+      "patterns": [
+        {
+          "name": "string.unquoted.m2m",
+          "match": "[^\\s#\\[\\]{}:,'\"]+"
+        }
+      ]
+    }
+  }
+}
