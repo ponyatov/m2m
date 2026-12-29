@@ -39,6 +39,7 @@ lib/
 ```
 vscode/                                # расширение Visual Studio Code
 ├── package.json                       # манифест расширения
+├── logo.png                           # иконка расширения 128x128
 ├── extension.js                       # провайдеры completion/hover/symbols
 └── syntax/
     ├── m2m.tmLanguage.json            # TextMate-грамматика
@@ -48,15 +49,31 @@ vscode/                                # расширение Visual Studio Code
 ### Запуск и отладка
 
 1. Откройте корень репозитория в VS Code.
-2. Ctrl+Alt+P
-3. Tasks: Run Task...
-4. vscode: install from location... `${workspaceFolder}`
+2. Нажмите `F5` (Run and Debug → конфигурация `m2m`).
+   Запустится новый **Extension Development Host** с расширением из
+   `vscode/` (`--extensionDevelopmentPath=${workspaceFolder}/vscode`).
+3. В открывшемся окне откройте файл `.m` — заработают подсветка,
+   автодополнение, hover-подсказки и структура документа.
+
+Для установки расширения в текущий VS Code без отладки:
+
+1. `Ctrl+Shift+P` → `Tasks: Run Task`
+2. `vscode: package (.vsix)` — сборка `.vsix`
+3. `vscode: install from location` — установка `.vsix`
 
 ### Сборка и установка
 
+Задачи VS Code (`Ctrl+Shift+P` → `Tasks: Run Task`):
+
+1. `vscode: npm install` — установка зависимостей;
+2. `vscode: package (.vsix)` — сборка `tmp/m2m-0.0.1.vsix`;
+3. `vscode: install from location` — установка `.vsix` в VS Code.
+
+Вручную:
+
 ```bash
 cd vscode
-npm install          # установит @vscode/vsce
-npm run package      # создаст m2m-0.0.1.vsix
-npm run install:ext  # установит .vsix в VS Code
+npm install                                    # установит @vscode/vsce
+npm run package -- --out ../tmp/m2m-0.0.1.vsix
+code --install-extension ../tmp/m2m-0.0.1.vsix --force
 ```

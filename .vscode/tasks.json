@@ -1,36 +1,31 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "vscode: npm install",
-      "type": "shell",
-      "command": "npm install",
-      "options": {
-        "cwd": "${workspaceFolder}/vscode"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "vscode: package (.vsix)",
-      "type": "shell",
-      "command": "npm run package",
-      "options": {
-        "cwd": "${workspaceFolder}/vscode"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "vscode: install from location",
-      "detail": "Локальная установка расширения из ${workspaceFolder}/vscode (симлинк в ~/.vscode/extensions)",
-      "type": "shell",
-      "command": "mkdir -p \"$HOME/.vscode/extensions\" && rm -rf \"$HOME/.vscode/extensions/dponyatov.m2m-0.0.1\" && ln -sfn \"${workspaceFolder}/vscode\" \"$HOME/.vscode/extensions/dponyatov.m2m-0.0.1\" && echo \"installed: $HOME/.vscode/extensions/dponyatov.m2m-0.0.1 -> ${workspaceFolder}/vscode\"",
-      "problemMatcher": []
-    },
-    {
-      "label": "vscode: uninstall",
-      "type": "shell",
-      "command": "rm -rf \"$HOME/.vscode/extensions/dponyatov.m2m-0.0.1\" && echo \"uninstalled\"",
-      "problemMatcher": []
-    }
-  ]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "vscode: npm install",
+            "type": "shell",
+            "command": "npm install",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "vscode: package (.vsix)",
+            "detail": "Сборка .vsix в ${workspaceFolder}/tmp",
+            "type": "shell",
+            "command": "npm run package -- --out ${workspaceFolder}/tmp/m2m-0.0.1.vsix",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "vscode: install from location",
+            "detail": "Локальная установка расширения из ${workspaceFolder}/vscode (установка .vsix через code)",
+            "type": "shell",
+            "command": "code --install-extension ${workspaceFolder}/tmp/m2m-0.0.1.vsix --force",
+            "problemMatcher": []
+        }
+    ]
 }

@@ -1,55 +1,59 @@
 {
-  "name": "m2m",
-  "displayName": "m2m",
-  "description": "model to model transformation system",
-  "version": "0.0.1",
-  "publisher": "dponyatov",
-  "license": "MIT",
-  "engines": {
-    "vscode": "^1.75.0"
-  },
-  "categories": [
-    "Programming Languages"
-  ],
-  "keywords": [
-    "m2m",
-    "model",
-    "metamodel",
-    "transformation",
-    "mda",
-    "dsl"
-  ],
-  "main": "./extension.js",
-  "activationEvents": [
-    "onLanguage:m2m"
-  ],
-  "contributes": {
-    "languages": [
-      {
-        "id": "m2m",
-        "aliases": [
-          "m2m",
-          "M2M"
-        ],
-        "extensions": [
-          ".m"
-        ],
-        "configuration": "./syntax/language-configuration.json"
-      }
+    "name": "m2m",
+    "displayName": "m2m",
+    "description": "model to model transformation system",
+    "version": "0.0.1",
+    "publisher": "dponyatov",
+    "license": "MIT",
+    "icon": "logo.png",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Programming Languages"
     ],
-    "grammars": [
-      {
-        "language": "m2m",
-        "scopeName": "source.m2m",
-        "path": "./syntax/m2m.tmLanguage.json"
-      }
-    ]
-  },
-  "scripts": {
-    "package": "vsce package",
-    "install:ext": "code --install-extension ./m2m-0.0.1.vsix"
-  },
-  "devDependencies": {
-    "@vscode/vsce": "^2.24.0"
-  }
+    "keywords": [
+        "m2m",
+        "model",
+        "metamodel",
+        "transformation",
+        "mda",
+        "dsl"
+    ],
+    "main": "./extension.js",
+    "activationEvents": [
+        "onLanguage:m2m"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "m2m",
+                "aliases": [
+                    "m2m",
+                    "M2M"
+                ],
+                "extensions": [
+                    ".m"
+                ],
+                "configuration": "./syntax/language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "m2m",
+                "scopeName": "source.m2m",
+                "path": "./syntax/m2m.tmLanguage.json"
+            }
+        ]
+    },
+    "scripts": {
+        "package": "vsce package",
+        "install:ext": "code --install-extension ./m2m-0.0.1.vsix"
+    },
+    "devDependencies": {
+        "@vscode/vsce": "2.15.0"
+    },
+    "overrides": {
+        "cheerio": "1.0.0-rc.12"
+    }
 }

@@ -1,5 +1,25 @@
 {
-  "recommendations": [
+    "recommendations": [
+        "stkb.rewrap",
+        "ms-vscode.makefile-tools",
+        "IBM.output-colorizer",
+        "usernamehw.errorlens",
+        // formatters
+        // "xaver.clang-format",
+        "esbenp.prettier-vscode",
+        "foxundermoon.shell-format",
+        // C++
+        "ms-vscode.cpptools",
+        "jeff-hykin.better-cpp-syntax",
+        "ms-vscode.cmake-tools",
+        // parser
+        "daohong-emilio.yash",
+        "rreverser.ragel",
+        // Python
+        "ms-python.python",
+        "ms-python.autopep8",
+// AI
+    "yandex-cloud.sourcecraft-code-assist",
     "dponyatov.m2m"
   ]
 }
