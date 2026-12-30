@@ -1,10 +1,7 @@
 model: debian
 description: 'Debian GNU/Linux specifiction'
+use:linux
 
 debian: linux
-
-git:app
-make:app
-curl:app
 
 debian.apt = file 'apt.Debian'

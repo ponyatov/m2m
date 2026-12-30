@@ -15,15 +15,21 @@ const CONFIG_SECTION = 'm2m';
 const NAME = '[A-Za-z_][\\w.\\-]*';
 
 // key: value | key ?= value | key <- value | key = value | key:scope = value
+// key может начинаться с опционального '?' (напр. '?cdrom:proc'),
+// scope может содержать generic- и bracket-суффиксы (':iter<LIFO>',
+// ':[component]', ':binary,executable').
 // op := '?=' | '<-' | '=>' | ':=' | ':' | '='
 const LINE_RE = new RegExp(
-  '^(\\s*)(' +
+  '^(\\s*)(\\??)(' +
     NAME +
-    ')(?:\\s*(:[A-Za-z_][\\w.\\-]*))?\\s*(\\?=|<-|=>|:=|:|=)\\s*(.*)$'
+    ')(?:\\s*:([^\\s:]+))?\\s*(\\?=|<-|=>|:=|:|=)\\s*(.*)$'
 );
 
 // Объявление функции: fn name => type | def name => type
 const FN_RE = new RegExp('^(\\s*)(fn|def)\\s+(' + NAME + ')\\s*(=>)\\s*(.*)$');
+
+// Заголовок блока с фигурной скобкой: name { (напр. 'task {', 'unit/suffix {')
+const BRACE_RE = new RegExp('^(\\s*)(\\??)([A-Za-z_][\\w.\\-/]*)\\s*(\\{)\\s*$');
 
 // --- Метаданные известных ключей (автодополнение и hover) -------------------
 
@@ -96,20 +102,41 @@ const KEYWORDS = {
 };
 
 // Встроенные типы данных для автодополнения значений `type:` и `fn ... =>`.
+// Синхронизировано с типами, объявленными в библиотеке моделей lib/*.m
+// (lib/generic/type.m, number.m, string.m, container.m, fs.m, var.m).
 const BUILTIN_TYPES = [
-  'string',
-  'regexp',
-  'int',
-  'float',
-  'bool',
   'any',
-  'path',
-  'id',
-  'file',
+  'binary',
+  'bool',
+  'callable',
+  'collection',
   'dir',
-  'tuple',
+  'executable',
+  'file',
+  'float',
+  'fn',
+  'hash',
+  'id',
+  'int',
+  'iter',
   'list',
   'map',
+  'nil',
+  'none',
+  'number',
+  'path',
+  'pqueue',
+  'queue',
+  'regex',
+  'scalar',
+  'size',
+  'stack',
+  'string',
+  'text',
+  'tree',
+  'tuple',
+  'unit',
+  'vector',
 ];
 
 // --- Парсер строк ----------------------------------------------------------
@@ -157,6 +184,21 @@ function parseLine(raw) {
     };
   }
 
+  const br = BRACE_RE.exec(code);
+  if (br) {
+    return {
+      isFn: false,
+      isBlock: true,
+      optional: br[2] === '?',
+      indent: br[1].length,
+      name: br[3],
+      nameStart: br[1].length + br[2].length,
+      scope: null,
+      op: '{',
+      value: '',
+    };
+  }
+
   const m = LINE_RE.exec(code);
   if (!m) {
     return {
@@ -167,12 +209,13 @@ function parseLine(raw) {
 
   return {
     isFn: false,
+    optional: m[2] === '?',
     indent: m[1].length,
-    name: m[2],
-    nameStart: m[1].length,
-    scope: m[3] ? m[3].slice(1) : null,
-    op: m[4],
-    value: m[5].trim(),
+    name: m[3],
+    nameStart: m[1].length + m[2].length,
+    scope: m[4] || null,
+    op: m[5],
+    value: m[6].trim(),
   };
 }
 
@@ -360,6 +403,9 @@ function provideHover(document, position) {
 function symbolKind(p) {
   if (p.isFn) {
     return vscode.SymbolKind.Function;
+  }
+  if (p.op === '{') {
+    return vscode.SymbolKind.Object;
   }
   if (p.op === ':' || p.op === ':=') {
     if (p.name === 'model') {

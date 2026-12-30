@@ -5,6 +5,7 @@
   "fileTypes": ["m"],
   "patterns": [
     { "include": "#comments" },
+    { "include": "#function" },
     { "include": "#key-value" },
     { "include": "#block" }
   ],
@@ -12,20 +13,47 @@
     "comments": {
       "patterns": [
         {
+          "comment": "shebang (см. lib/generic/comment.m)",
+          "name": "comment.line.number-sign.m2m",
+          "match": "^#!.*$"
+        },
+        {
+          "comment": "строчный комментарий //",
           "name": "comment.line.double-slash.m2m",
           "match": "//.*$"
+        },
+        {
+          "comment": "блочный комментарий /* ... */ (см. lib/generic/comment.m)",
+          "name": "comment.block.m2m",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "function": {
+      "patterns": [
+        {
+          "comment": "fn <name> => <type> | def <name> => <type>",
+          "match": "^(\\s*)(fn|def)(\\s+)([A-Za-z_][\\w.\\-]*)(\\s*)(=>)(\\s*)(.*)$",
+          "captures": {
+            "2": { "name": "storage.type.function.m2m" },
+            "4": { "name": "entity.name.function.m2m" },
+            "6": { "name": "keyword.operator.m2m" },
+            "8": { "patterns": [{ "include": "#value" }] }
+          }
         }
       ]
     },
     "key-value": {
       "patterns": [
         {
-          "comment": "key: value — ключ модели/метамодели и его значение",
-          "match": "^(\\s*)([A-Za-z_][\\w.\\-]*)(\\s*)(:)(\\s*)(.*)$",
+          "comment": "key <op> value, где op = ?= | <- | => | := | : | =; key может начинаться с '?' (напр. '?cdrom:proc')",
+          "match": "^(\\s*)(\\??)([A-Za-z_][\\w.\\-]*(?:<[^<>]*>|\\[[^\\]]*\\])*)\\s*(\\?=|<-|=>|:=|:|=)\\s*(.*)$",
           "captures": {
-            "2": { "name": "entity.name.tag.m2m" },
+            "2": { "name": "keyword.operator.optional.m2m" },
+            "3": { "name": "entity.name.tag.m2m" },
             "4": { "name": "punctuation.separator.key-value.m2m" },
-            "6": { "patterns": [{ "include": "#value" }] }
+            "5": { "patterns": [{ "include": "#value" }] }
           }
         }
       ]
@@ -33,24 +61,57 @@
     "block": {
       "patterns": [
         {
-          "comment": "открывающий заголовок блока (заканчивается двоеточием)",
-          "match": "^(\\s*)([A-Za-z_][\\w.\\-]*)(\\s*)(:)\\s*$",
+          "comment": "заголовок блока (строка, заканчивающаяся двоеточием)",
+          "match": "^(\\s*)(\\??)([A-Za-z_][\\w.\\-/]*(?:<[^<>]*>|\\[[^\\]]*\\])*)\\s*(:)\\s*$",
           "captures": {
-            "2": { "name": "entity.name.tag.block.m2m" },
+            "2": { "name": "keyword.operator.optional.m2m" },
+            "3": { "name": "entity.name.tag.block.m2m" },
             "4": { "name": "punctuation.separator.key-value.m2m" }
+          }
+        },
+        {
+          "comment": "заголовок блока с фигурной скобкой: name {",
+          "match": "^(\\s*)(\\??)([A-Za-z_][\\w.\\-/]*(?:<[^<>]*>|\\[[^\\]]*\\])*)\\s*(\\{)\\s*$",
+          "captures": {
+            "2": { "name": "keyword.operator.optional.m2m" },
+            "3": { "name": "entity.name.tag.block.m2m" },
+            "4": { "name": "punctuation.section.block.begin.m2m" }
           }
         }
       ]
     },
     "value": {
       "patterns": [
+        { "include": "#comments" },
+        { "include": "#regexp" },
         { "include": "#strings" },
+        { "include": "#char-class" },
         { "include": "#numbers" },
         { "include": "#constants" },
         { "include": "#references" },
         { "include": "#operators" },
-        { "include": "#list" },
+        { "include": "#punctuation" },
+        { "include": "#group" },
+        { "include": "#member" },
+        { "include": "#escapes" },
         { "include": "#bare-word" }
+      ]
+    },
+    "regexp": {
+      "patterns": [
+        {
+          "comment": "регулярное выражение r'...' | r\"...\" (см. lib/generic/string.m)",
+          "name": "string.regexp.m2m",
+          "begin": "[rR]'",
+          "end": "'",
+          "patterns": [{ "include": "#escapes" }]
+        },
+        {
+          "name": "string.regexp.m2m",
+          "begin": "[rR]\"",
+          "end": "\"",
+          "patterns": [{ "include": "#escapes" }]
+        }
       ]
     },
     "strings": {
@@ -59,23 +120,37 @@
           "name": "string.quoted.double.m2m",
           "begin": "\"",
           "end": "\"",
-          "patterns": [
-            {
-              "name": "constant.character.escape.m2m",
-              "match": "\\\\."
-            }
-          ]
+          "patterns": [{ "include": "#escapes" }]
         },
         {
           "name": "string.quoted.single.m2m",
           "begin": "'",
           "end": "'",
-          "patterns": [
-            {
-              "name": "constant.character.escape.m2m",
-              "match": "\\\\."
-            }
-          ]
+          "patterns": [{ "include": "#escapes" }]
+        },
+        {
+          "comment": "интерполируемая строка `...`",
+          "name": "string.quoted.other.backtick.m2m",
+          "begin": "`",
+          "end": "`",
+          "patterns": [{ "include": "#escapes" }]
+        }
+      ]
+    },
+    "char-class": {
+      "patterns": [
+        {
+          "comment": "класс символов [0-9] и пустые скобки item[] (см. lib/generic/number.m)",
+          "name": "constant.other.character-class.m2m",
+          "match": "\\[[^\\]\\n]*\\]"
+        }
+      ]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.m2m",
+          "match": "\\\\."
         }
       ]
     },
@@ -98,38 +173,64 @@
     "references": {
       "patterns": [
         {
+          "comment": "$1 | $NAME | @ref | %ref | *ref",
           "name": "variable.other.reference.m2m",
-          "match": "(?<![\\w])(?:[$@%][A-Za-z_][\\w.\\-]*|\\*[A-Za-z_][\\w.\\-]*)"
+          "match": "(?<![\\w])(?:[$@%][\\w.\\-]+|\\*[A-Za-z_][\\w.\\-]*)"
         }
       ]
     },
     "operators": {
       "patterns": [
         {
+          "comment": "-> <- => := :: ?= |> ||> <| |<>",
           "name": "keyword.operator.m2m",
-          "match": "(?:->|=>|:=|::|\\|>|<\\||[=<>+\\-*/|&!])"
+          "match": "(?:->|=>|:=|::|\\?=|<-|<\\|>|\\|\\|>|\\|>|<\\|)"
+        },
+        {
+          "name": "keyword.operator.m2m",
+          "match": "[=<>+\\-*/|&!?%]"
         }
       ]
     },
-    "list": {
+    "punctuation": {
       "patterns": [
         {
-          "name": "meta.sequence.m2m",
-          "begin": "\\[",
-          "end": "\\]",
-          "patterns": [
-            { "include": "#comments" },
-            { "include": "#value" }
-          ]
-        },
+          "name": "punctuation.separator.m2m",
+          "match": "[,;]"
+        }
+      ]
+    },
+    "group": {
+      "patterns": [
         {
-          "name": "meta.sequence.flow.m2m",
+          "name": "meta.group.braces.m2m",
           "begin": "\\{",
           "end": "\\}",
           "patterns": [
             { "include": "#comments" },
             { "include": "#value" }
           ]
+        },
+        {
+          "name": "meta.group.parens.m2m",
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#value" }
+          ]
+        }
+      ]
+    },
+    "member": {
+      "patterns": [
+        {
+          "comment": "вложенная пара key: внутри { } и в значениях (напр. 'push:fn', 'args:tuple')",
+          "match": "([A-Za-z_][\\w.\\-]*)\\s*(:)",
+          "captures": {
+            "1": { "name": "entity.name.tag.m2m" },
+            "2": { "name": "punctuation.separator.key-value.m2m" }
+          }
         }
       ]
     },
@@ -137,7 +238,7 @@
       "patterns": [
         {
           "name": "string.unquoted.m2m",
-          "match": "[^\\s#\\[\\]{}:,'\"]+"
+          "match": "[^\\s#\\[\\]{}():,'\"`]+"
         }
       ]
     }

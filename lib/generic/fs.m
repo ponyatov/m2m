@@ -1,10 +1,14 @@
-model: filesystem
+model: fs
 description: 'generic filesystem'
 
 path: id ('/' id)*
 extension: id
-file: path ('.' extension) *
-dir: path
+file:iterable path ('.' extension)*
+dir:tree path
+
+text:file
+binary:file
+executable:file
 
 tuple: any (',' any)+
 list: '[' any* ']'

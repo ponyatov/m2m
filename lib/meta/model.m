@@ -11,6 +11,10 @@ header: {
 body: rule*
 }
 
+// definition
+def: rule|fn.def|var.def
+
 // match + action:
-transform: fn | proc
+transform: fn
+optional_item: '?' rule|def
 rule: typedef regex? ('{' transform '}')?
