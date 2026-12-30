@@ -1,7 +1,9 @@
 model: linux
 description: Linux
 
-linux:os
+linux:os {
+    pid.max = arch<x32> ? ushort : uint(2^22)
+}
 
 elf:binary,executable
 app:elf

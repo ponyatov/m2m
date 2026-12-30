@@ -5,7 +5,8 @@ os:[component] {
     boot:bootloader // load & run
     alloc:allocator // memory management
     sched:scheduler // multitasking
-    mq:pqueue[]     // async IPC
+    ipc:mq          // async IPC
+    lib:libc
 }
 
 // boot os from loadable media
@@ -19,11 +20,18 @@ bootloader:component {
 }
 
 // task scheduler
-scheduler:component { task[] }
+scheduler:component { task<prio,task[pid.max]> }
+pid:uint
 task {
     name:id
     prio:int
     wait:bool
 }
 
-allocator:component
+allocator:component {
+    used:region[]       // used memory blocks
+    free:region[]       // free memory blocks
+    protected:region[]  // protected memory blocks (rom/io/mmap, gaps,..)
+    malloc:fn
+    free:fn
+}
