@@ -1,7 +1,10 @@
 model: qucs
-description: text
+description: Qucs-S model & formats
 
 qucs:eda,app<linux> {
+    version = 26.2.0
     sch
-    spice
+    sym
+    spice = spice.ngspice
+    pcb = kicad.pcb
 }

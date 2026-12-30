@@ -3,6 +3,7 @@ description: Модели, форматы и пакеты ПО для элект
 
 eda:cad {
     ?sch    // schematic editor
+    ?sym    // symbol editor
     ?spice  // SPICE intergation
     ?pcb    // printed circuit boards design
 }
