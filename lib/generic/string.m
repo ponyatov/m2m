@@ -1,8 +1,9 @@
 model: string
 description: 'generic string type'
 
-string: \".*\" | \'.*\' { interpolate $1 }
-regexp: 'r' string
+raw_string: \".*\" | \'.*\'
+string    : '`' raw_string '`' { interpolate $2 }
+regex     : 'r' raw_string
 
 // all chars lower-cased
 fn string.lower => string

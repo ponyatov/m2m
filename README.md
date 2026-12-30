@@ -1,5 +1,10 @@
 # `m2m`
-## model to model transformation system
+## model to model transformation language
+
+язык метамоделирования, позволяющий описывать одновременно
+- типы
+- синтаксис
+- процедуры преобразования данных
 
 ## model library
 
