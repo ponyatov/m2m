@@ -40,11 +40,11 @@ Properties {
     // показывать рамку чертежа со штампом
     showFrame:bool = 0|1
     // текст штампа рамки: поле "Title" (название)
-    FrameText0:string ?= 'Title'
+    FrameText0:string ?= '$(TITLE)'
     // текст штампа рамки: поле "Drawn By:" (исполнитель)
-    FrameText1:string ?= 'Drawn By:'
+    FrameText1:string ?= '(c) ${AUTHOR} <$EMAIL>'
     // текст штампа рамки: поле "Date:" (дата)
-    FrameText2:string ?= 'Date:'
+    FrameText2:string ?= 'Date: ${NOW}'
     // текст штампа рамки: поле "Revision:" (ревизия)
     FrameText3:string ?= 'Revision:'
 }
@@ -56,7 +56,10 @@ View {
     // zoom ratio
     zoom:float
     // смещение прокрутки
-    scrollx:coord,scrooly:coord
+    scroll {
+        x:coord
+        y:coord
+    }
 }
 
 // сетка

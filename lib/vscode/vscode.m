@@ -3,8 +3,8 @@ description: 'VSCode support'
 
 // VSCode support & intergation
 vscode = {
-    local: .vscode
-    extension: vscode/
+    local
+    extension
 }
 
 // should update on model modifications
