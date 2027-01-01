@@ -84,9 +84,14 @@ Symbol {
 Components: component[]
 
 // проводники (электрические соединения) — секция <Wires>
-Wires {
-    // строка проводника: <x1 y1 x2 y2 "метка" ...>
-}
+Wires [
+    <x1:coord y1:coord x2:coord y2:coord
+    // метка цепи: текст (label) и координаты её отрисовки на схеме
+    // (labelx,labely) и расстояние точки привязки метки shift вдоль линнии
+    label:string labelx:coord labely:coord shift:coord
+    start_voltage:string<number>
+    (color:0|#RGB line_width:int ?= 2)?
+]
 
 // графики/диаграммы результатов моделирования — секция <Diagrams>
 Diagrams {
